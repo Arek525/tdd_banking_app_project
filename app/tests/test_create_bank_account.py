@@ -4,12 +4,52 @@ from ..Konto import Konto
 
 class TestCreateBankAccount(unittest.TestCase):
 
-    def test_tworzenie_konta(self):
-        pierwsze_konto = Konto("Dariusz", "Januszewski")
-        self.assertEqual(pierwsze_konto.imie, pierwsze_konto.imie.capitalize(), "Imie musi zaczynac sie wielka litera")
-        self.assertEqual(pierwsze_konto.nazwisko, pierwsze_konto.nazwisko.capitalize(), "Nazwisko musi zaczynac sie wielka litera")
-        self.assertEqual(pierwsze_konto.imie, "Dariusz", "Imie nie zostało zapisane!")
-        self.assertEqual(pierwsze_konto.nazwisko, "Januszewski", "Nazwisko nie zostało zapisane!")
-        self.assertEqual(pierwsze_konto.saldo, 0, "Saldo nie jest zerowe!")
+    #IMIE I NAZWISKO WIELKIE LITERY
+    def test_imie_i_nazwisko_duze(self):
+        konto = Konto("Dariusz", "Januszewski", "81060884337")
+        self.assertEqual(konto.imie + konto.nazwisko, "DariuszJanuszewski", "Nazwisko musi zaczynać się wielką literą!")
 
-    #tutaj proszę dodawać nowe testy
+    def test_imie_male(self):
+        konto = Konto("dariusz", "Januszewski", "81060884337")
+        self.assertEqual(konto.imie, "Dariusz", "Imie musi zaczynać się wielką literą!")
+
+    def test_nazwisko_male(self):
+        konto = Konto("Dariusz", "januszewski", "81060884337")
+        self.assertEqual(konto.nazwisko, "Januszewski", "Nazwisko musi zaczynać się wielką literą!")
+
+    def test_imie_i_nazwisko_male(self):
+        konto = Konto("dariusz", "januszewski", "81060884337")
+        self.assertEqual(konto.imie + konto.nazwisko, "DariuszJanuszewski", "Imie i nazwisko musi zaczynać się wielką literą!")
+    ###############################################################
+
+    ##PESEL
+    def test_prawidlowy_pesel(self):
+        konto = Konto("Dariusz", "Januszewski", "81060884337")
+        self.assertEqual(len(konto.pesel), 11, "Niepoprawny pesel")
+
+    def test_nieprawidlowy_pesel(self):
+        konto = Konto("Dariusz", "Januszewski", "123")
+        self.assertEqual(konto.pesel, "Niepoprawny pesel!")
+    ###############################################################
+
+    #KOD_RABATOWY(z ograniczeniem dla seniorów (<=1960r.))
+    def test_konto_bez_kodu(self):
+        konto = Konto("Dariusz", "Januszewski", "81060884337")
+        self.assertEqual(konto.saldo, 0, "Powinno być 0zł!")
+
+    def test_konto_prawidlowy_kod_przysluguje(self):
+        konto = Konto("Dariusz", "Januszewski", "61050596332", "PROM_ABC")
+        self.assertEqual(konto.saldo, 50, "Powinno być 50zł!")
+
+    def test_konto_prawidlowy_kod_nie_przysluguje(self):
+        konto = Konto("Dariusz", "Januszewski", "12050551818", "PROM_ABC")
+        self.assertEqual(konto.saldo, 0, "Powinno być 0zł!")
+
+    def test_konto_nieprawidlowy_kod_przysluguje(self):
+        konto = Konto("Dariusz", "Januszewski", "69050578716", "PROM_ABCD")
+        self.assertEqual(konto.saldo, 0, "Powinno byc 0zł!")
+
+    def test_konto_nieprawidlowy_kod_nie_przysluguje(self):
+        konto = Konto("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        self.assertEqual(konto.saldo, 0, "Powinno byc 0zł!")
+    ###############################################################

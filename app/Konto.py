@@ -1,5 +1,27 @@
 class Konto:
-    def __init__(self, imie, nazwisko):
-        self.imie = imie
-        self.nazwisko = nazwisko
-        self.saldo = 0
+    def __init__(self, imie, nazwisko, pesel, kod_rabatowy = None):
+        #IMIE I NAZWISKO
+        self.imie = imie.capitalize()
+        self.nazwisko = nazwisko.capitalize()
+        ##################################
+
+        #PESEL
+        if len(pesel) != 11:
+            self.pesel = "Niepoprawny pesel!"
+        else:
+            self.pesel = pesel
+        ##################################
+
+        #KOD_RABATOWY(wykluczamy seniorów <= 1960r.)
+        if kod_rabatowy is None:
+            self.saldo = 0
+        elif kod_rabatowy[:5] != "PROM_" or int(pesel[2:4]) >= 81 or (int(pesel[2:4]) <= 12 and int(pesel[:2]) <= 60):
+            #w datach 1800-1899 do miesiaca dodaje sie 80
+            #wykluczajace w kolejnosci: zly kod, urodzony w latach 1800-1899, (urodzony w latach 1900-1999, ale rok <= 60)
+            self.saldo = 0
+        else:
+            if len(kod_rabatowy[5:]) == 3:
+                self.saldo = 50
+            else:
+                self.saldo = 0
+        ##################################
