@@ -11,9 +11,18 @@ class TestCreateBankAccount(unittest.TestCase):
         self.assertEqual(pierwsze_konto.imie, "Dariusz", "Imie nie zostało zapisane!")
         self.assertEqual(pierwsze_konto.nazwisko, "Januszewski", "Nazwisko nie zostało zapisane!")
         self.assertEqual(pierwsze_konto.saldo, 0, "Saldo nie jest zerowe!")
-        self.assertEqual(pierwsze_konto.pesel, "81060884337", "PESEL nie został podany")
-        self.assertEqual(len(pierwsze_konto.pesel), 11, "Niepoprawny pesel!")
 
+    ##PESEL
+    def test_prawidlowy_pesel(self):
+        konto = Konto("Dariusz", "Januszewski", "81060884337")
+        self.assertEqual(len(konto.pesel), 11, "Niepoprawny pesel")
+
+    def test_nieprawidlowy_pesel(self):
+        konto = Konto("Dariusz", "Januszewski", "123")
+        self.assertEqual(konto.pesel, "Niepoprawny pesel!")
+    ###############################################################
+
+    #KOD_RABATOWY
     def test_konto_bez_kodu(self):
         konto = Konto("Dariusz", "Januszewski", "81060884337")
         self.assertEqual(konto.saldo, 0, "Powinno być 0zł!")
@@ -25,3 +34,4 @@ class TestCreateBankAccount(unittest.TestCase):
     def test_konto_nieprawidlowy_kod(self):
         konto = Konto("Dariusz", "Januszewski", "81060884337", "PROM_ABCD")
         self.assertEqual(konto.saldo, 0, "Powinno byc 0zł!")
+    ###############################################################
