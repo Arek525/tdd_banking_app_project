@@ -12,5 +12,6 @@ class TestCreateBankAccount(unittest.TestCase):
         self.assertEqual(pierwsze_konto.nazwisko, "Januszewski", "Nazwisko nie zostało zapisane!")
         self.assertEqual(pierwsze_konto.saldo, 0, "Saldo nie jest zerowe!")
         self.assertEqual(pierwsze_konto.pesel, "81060884337", "PESEL nie został podany")
+        self.assertEqual(len(pierwsze_konto.pesel), 11, "Niepoprawny pesel!")
 
     #tutaj proszę dodawać nowe testy
