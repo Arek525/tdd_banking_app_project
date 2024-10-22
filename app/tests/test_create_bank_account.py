@@ -53,3 +53,25 @@ class TestCreateBankAccount(unittest.TestCase):
         konto = Konto("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
         self.assertEqual(konto.saldo, 0, "Powinno byc 0zł!")
     ###############################################################
+
+class TestTransfers(unittest.TestCase):
+    def test_przelew_przychodzacy(self):
+        konto = Konto("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        konto.saldo = saldo_przed = 100
+        kwota = 100
+        Konto.przelew_przychodzacy(konto, kwota)
+        self.assertEqual(konto.saldo, saldo_przed + kwota, "Saldo się nie zgadza")
+
+    def test_przelew_wychodzacy_za_malo(self):
+        konto = Konto("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        konto.saldo = saldo_przed = 50
+        kwota = 500
+        Konto.przelew_wychodzacy(konto, kwota)
+        self.assertEqual(konto.saldo, saldo_przed, "Nie mozna bylo dokonac przelewu, za malo srodkow")
+
+    def test_przelew_wychodzacy_wystarczajaco(self):
+        konto = Konto("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        kwota = 100
+        konto.saldo = saldo_przed = 150
+        Konto.przelew_wychodzacy(konto, kwota)
+        self.assertEqual(konto.saldo, saldo_przed - kwota, "Przelew mógł zostać zrealizowany")
