@@ -25,3 +25,12 @@ class Konto:
             else:
                 self.saldo = 0
         ##################################
+
+    def przelew_przychodzacy(self, kwota):
+        self.saldo += kwota
+
+    def przelew_wychodzacy(self, kwota):
+        if self.saldo < kwota:
+            print(f"Nie można zrealizować przelewu, brakuje ${kwota - self.saldo}zł")
+        else:
+            self.saldo -= kwota
