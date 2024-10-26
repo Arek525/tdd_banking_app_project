@@ -1,4 +1,18 @@
 class Konto:
+    saldo = 0 #dla braku ostrzeżenia, saldo każda klasa definiuje po swojemu i tak
+    # PRZELEWY
+    def przelew_przychodzacy(self, kwota):
+        self.saldo += kwota
+
+    def przelew_wychodzacy(self, kwota):
+        if self.saldo < kwota:
+            print(f"Nie można zrealizować przelewu, brakuje {kwota - self.saldo}zł")
+        else:
+            self.saldo -= kwota
+    ##################################
+
+
+class KontoOsobiste(Konto):
     def __init__(self, imie, nazwisko, pesel, kod_rabatowy = None):
         #IMIE I NAZWISKO
         self.imie = imie.capitalize()
@@ -26,11 +40,12 @@ class Konto:
                 self.saldo = 0
         ##################################
 
-    def przelew_przychodzacy(self, kwota):
-        self.saldo += kwota
 
-    def przelew_wychodzacy(self, kwota):
-        if self.saldo < kwota:
-            print(f"Nie można zrealizować przelewu, brakuje ${kwota - self.saldo}zł")
+
+class KontoFirmowe(Konto):
+    def __init__(self, nazwa_firmy, nip):
+        self.nazwa_firmy = nazwa_firmy
+        if len(nip) != 10:
+            self.nip = "Niepoprawny NIP"
         else:
-            self.saldo -= kwota
+            self.nip = nip
