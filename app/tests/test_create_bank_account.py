@@ -55,6 +55,7 @@ class TestCreateBankAccount(unittest.TestCase):
     ###############################################################
 
 
+
 class TestTransfers(unittest.TestCase):
     def test_przelew_przychodzacy(self):
         konto = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
@@ -76,6 +77,26 @@ class TestTransfers(unittest.TestCase):
         konto.saldo = saldo_przed = 150
         konto.przelew_wychodzacy(kwota)
         self.assertEqual(konto.saldo, saldo_przed - kwota, "Przelew mógł zostać zrealizowany")
+
+    def test_przelew_wychodzacy_ekspresowy_wystarczajaco(self):
+        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        konto_firm = KontoFirmowe("firma", "1234567890")
+        kwota = 150
+        konto_osob.saldo = konto_firm.saldo = saldo_przed = 150#sprawdzany warunek brzegowy (kwota = saldo), pozostanie debet
+        konto_osob.przelew_wychodzacy_ekspresowy(kwota)
+        konto_firm.przelew_wychodzacy_ekspresowy(kwota)
+        self.assertEqual(konto_osob.saldo, saldo_przed - kwota - 1, "Przelew mógł zostać zrealizowany")#opłata za ekspres - 1zł
+        self.assertEqual(konto_firm.saldo, saldo_przed - kwota - 5, "Przelew mógł zostać zrealizowany")#opłata za ekspres - 5zł
+
+    def test_przelew_wychodzacy_ekspresowy_za_malo(self):
+        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        konto_firm = KontoFirmowe("firma", "1234567890")
+        kwota = 200
+        konto_osob.saldo = konto_firm.saldo = saldo_przed = 150
+        konto_osob.przelew_wychodzacy_ekspresowy(kwota)
+        konto_firm.przelew_wychodzacy_ekspresowy(kwota)
+        self.assertEqual(konto_osob.saldo, saldo_przed, "Nie mozna bylo dokonac przelewu, za malo srodkow(osobiste)")
+        self.assertEqual(konto_firm.saldo, saldo_przed, "Nie mozna bylo dokonac przelewu, za malo srodkow(firmowe)")
 
 
 class TestBusinessAccount(unittest.TestCase):
