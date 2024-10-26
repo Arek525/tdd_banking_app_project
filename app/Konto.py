@@ -1,6 +1,6 @@
 class Konto:
-    saldo = 0 #dla braku ostrzeżenia, saldo każda klasa definiuje po swojemu i tak
-    # PRZELEWY
+    saldo = 0 #klasa KontoOsobiste i tak przypisze do salda wartość zgodną z kodem rabatowym
+    #PRZELEWY
     def przelew_przychodzacy(self, kwota):
         self.saldo += kwota
 
@@ -9,6 +9,17 @@ class Konto:
             print(f"Nie można zrealizować przelewu, brakuje {kwota - self.saldo}zł")
         else:
             self.saldo -= kwota
+
+    def przelew_wychodzacy_ekspresowy(self, kwota):
+        if isinstance(self, KontoOsobiste):
+            fee = 1
+        else:
+            fee = 5
+
+        if self.saldo < kwota:
+            print(f"Nie można zrealizować przelewu, brakuje {kwota - self.saldo}zł")
+        else:
+            self.saldo = self.saldo - kwota - fee
     ##################################
 
 
