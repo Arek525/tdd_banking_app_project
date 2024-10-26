@@ -1,4 +1,29 @@
 class Konto:
+    saldo = 0 #klasa KontoOsobiste i tak przypisze do salda wartość zgodną z kodem rabatowym
+    #PRZELEWY
+    def przelew_przychodzacy(self, kwota):
+        self.saldo += kwota
+
+    def przelew_wychodzacy(self, kwota):
+        if self.saldo < kwota:
+            print(f"Nie można zrealizować przelewu, brakuje {kwota - self.saldo}zł")
+        else:
+            self.saldo -= kwota
+
+    def przelew_wychodzacy_ekspresowy(self, kwota):
+        if isinstance(self, KontoOsobiste):
+            fee = 1
+        else:
+            fee = 5
+
+        if self.saldo < kwota:
+            print(f"Nie można zrealizować przelewu, brakuje {kwota - self.saldo}zł")
+        else:
+            self.saldo = self.saldo - kwota - fee
+    ##################################
+
+
+class KontoOsobiste(Konto):
     def __init__(self, imie, nazwisko, pesel, kod_rabatowy = None):
         #IMIE I NAZWISKO
         self.imie = imie.capitalize()
@@ -25,3 +50,13 @@ class Konto:
             else:
                 self.saldo = 0
         ##################################
+
+
+
+class KontoFirmowe(Konto):
+    def __init__(self, nazwa_firmy, nip):
+        self.nazwa_firmy = nazwa_firmy
+        if len(nip) != 10:
+            self.nip = "Niepoprawny NIP"
+        else:
+            self.nip = nip
