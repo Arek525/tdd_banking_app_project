@@ -56,7 +56,17 @@ class KontoOsobiste(Konto):
                 self.saldo = 0
         ##################################
 
-
+    #UDZIELANIE_KREDYTU
+    def kredyt(self, kwota):
+        if len(self.historia) < 3:
+            print("Masz mniej niz 3 transakcje na koncie")
+        elif all(x > 0 for x in self.historia[-3:]):
+            self.saldo += kwota
+        elif len(self.historia) < 5:
+            print("Masz mniej niz 5 transkacji na koncie, a ostatnie 3 nie sa wplywami")
+        elif sum(self.historia[-5:]) > kwota:
+            self.saldo += kwota
+    ##################################
 
 class KontoFirmowe(Konto):
     def __init__(self, nazwa_firmy, nip):
