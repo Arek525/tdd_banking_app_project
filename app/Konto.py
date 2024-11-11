@@ -1,6 +1,7 @@
 class Konto:
     saldo = 0 #klasa KontoOsobiste i tak przypisze do salda wartość zgodną z kodem rabatowym
     historia = []
+
     #PRZELEWY
     def przelew_przychodzacy(self, kwota):
         self.saldo += kwota
@@ -57,14 +58,20 @@ class KontoOsobiste(Konto):
         ##################################
 
     #UDZIELANIE_KREDYTU
+    def jesli_min_3_trans_to_czy_3_ost_sa_wyplyw(self):
+        if len(self.historia) >= 3 and all(x > 0 for x in self.historia[-3:]):
+            return True
+        else:
+            return False
+
+    def jesli_min_5_trans_to_czy_suma_5_ostat_wieksza_niz_kredyt(self, kwota):
+        if len(self.historia) >= 5 and sum(self.historia[-5:]) > kwota:
+            return True
+        else:
+            return False
+
     def kredyt(self, kwota):
-        if len(self.historia) < 3:
-            print("Masz mniej niz 3 transakcje na koncie")
-        elif all(x > 0 for x in self.historia[-3:]):
-            self.saldo += kwota
-        elif len(self.historia) < 5:
-            print("Masz mniej niz 5 transkacji na koncie, a ostatnie 3 nie sa wplywami")
-        elif sum(self.historia[-5:]) > kwota:
+        if self.jesli_min_3_trans_to_czy_3_ost_sa_wyplyw() or self.jesli_min_5_trans_to_czy_suma_5_ostat_wieksza_niz_kredyt(kwota):
             self.saldo += kwota
     ##################################
 
