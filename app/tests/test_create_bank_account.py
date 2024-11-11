@@ -57,14 +57,15 @@ class TestCreateBankAccount(unittest.TestCase):
 
 
 class TestTransfers(unittest.TestCase):
+
     def test_przelew_przychodzacy(self):
         konto = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        historia_przed = []
+        konto.historia = []
         konto.saldo = saldo_przed = 100
         kwota = 100
         konto.przelew_przychodzacy(kwota)
         self.assertEqual(konto.saldo, saldo_przed + kwota, "Saldo się nie zgadza")
-        self.assertEqual(konto.historia, historia_przed + [kwota])
+        self.assertEqual(konto.historia, [kwota])
 
     def test_przelew_wychodzacy_za_malo(self):
         konto = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
@@ -108,6 +109,7 @@ class TestTransfers(unittest.TestCase):
 
 
 class TestBusinessAccount(unittest.TestCase):
+
     def test_nip_za_krotki(self):
         konto_firmowe = KontoFirmowe("Firma", "123456789")
         self.assertEqual(konto_firmowe.nip, "Niepoprawny NIP", "NIP za krotki, poiwnien byc blad")
@@ -120,51 +122,42 @@ class TestBusinessAccount(unittest.TestCase):
         konto_firmowe = KontoFirmowe("Firma", "1234567890")
         self.assertEqual(konto_firmowe.nip, konto_firmowe.nip, "Nip jest prawidlowy, nie powinno byc bledu")
 
+
 class UdzielanieKredytu(unittest.TestCase):
-    def test_kredyt_udzielany_byly_ost_3_wplaty_i_wyst_suma(self):
-        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        kwota_kredytu = 500
-        konto_osob.saldo = 1000
-        konto_osob.historia = [100, 200, 100, 100, 100, 100]
-        konto_osob.kredyt(kwota_kredytu)
-        self.assertEqual(konto_osob.saldo, 1000 + kwota_kredytu, "Kredyt powinien zostac udzielony")
 
-    def test_kredyt_udzielany_byly_ost_3_wplaty_bez_wyst_sumy(self):
-        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        kwota_kredytu = 1000
-        konto_osob.saldo = 1000
-        konto_osob.historia = [100, 100, 100, 100, 100, 1]
-        konto_osob.kredyt(kwota_kredytu)
-        self.assertEqual(konto_osob.saldo, 1000 + kwota_kredytu, "Kredyt powinien zostac udzielony")
+    def setUp(self):
+        self.konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        self.konto_osob.saldo = 1000
+        self.kwota_kredytu = 1000
+        self.konto_osob.kredyt(self.kwota_kredytu)
 
-    def test_kredyt_udzielany_nie_bylo_ost_3_wplat_jest_wyst_suma_i_jest_min_5_transakcji(self):
-        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        kwota_kredytu = 500
-        konto_osob.historia = [100, 100, 100, 1000, 100, 100, -1]
-        konto_osob.saldo = 1000
-        konto_osob.kredyt(kwota_kredytu)
-        self.assertEqual(konto_osob.saldo, 1000 + kwota_kredytu, "Kredyt powinien zostac udzielony")
 
-    def test_kredyt_nie_udzielany_nie_bylo_ost_3_wplat_ani_wyst_sumy_ale_jest_min_5_transakcji(self):
-        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        kwota_kredytu = 500
-        konto_osob.historia = [100, 100, 100, 1, 100, 100, -1]
-        konto_osob.saldo = 1000
-        konto_osob.kredyt(kwota_kredytu)
-        self.assertEqual(konto_osob.saldo, 1000, "Kredyt nie powinien zostac udzielony")
+    def test_kredyt_udzielany_3_ost_to_tylko_wplaty_i_wyst_suma(self):
+        self.konto_osob.historia = [100, 200, 100, 100, 100, 100]
+        self.konto_osob.kredyt(self.kwota_kredytu)
+        self.assertEqual(self.konto_osob.saldo, 1000 + self.kwota_kredytu, "Kredyt powinien zostac udzielony")
 
-    def test_kredyt_nie_udzielany_nie_bylo_ost_3_wplat_ani_wyst_sumy_brak_min_5_transakcji(self):
-        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        kwota_kredytu = 500
-        konto_osob.historia = [100, 100, -1]
-        konto_osob.saldo = 1000
-        konto_osob.kredyt(kwota_kredytu)
-        self.assertEqual(konto_osob.saldo, 1000, "Kredyt nie powinien zostac udzielony")
+    def test_kredyt_udzielany_3_ost_to_tylko_wplaty_bez_wyst_sumy_w_5_ostatnich(self):
+        self.konto_osob.historia = [100, 1, 1, 1, 1, 1]
+        self.konto_osob.kredyt(self.kwota_kredytu)
+        self.assertEqual(self.konto_osob.saldo, 1000 + self.kwota_kredytu, "Kredyt powinien zostac udzielony")
+
+    def test_kredyt_udzielany_3_ost_to_nie_tylko_wplaty_ale_jest_wyst_suma_w_ost_5_transakcjach(self):
+        self.konto_osob.historia = [100, 100, 100, 1000, 1000, 100, -1]
+        self.konto_osob.kredyt(self.kwota_kredytu)
+        self.assertEqual(self.konto_osob.saldo, 1000 + self.kwota_kredytu, "Kredyt powinien zostac udzielony")
+
+    def test_kredyt_nie_udzielany_3_ost_to_nie_tylko_wplaty_brak_wyst_sumy_ale_jest_min_5_transakcji(self):
+        self.konto_osob.historia = [100, 100, 100, 1, 100, 100, -1]
+        self.konto_osob.kredyt(self.kwota_kredytu)
+        self.assertEqual(self.konto_osob.saldo, 1000, "Kredyt nie powinien zostac udzielony")
+
+    def test_kredyt_nie_udzielany_3_ost_to_nie_tylko_wplaty_brak_wyst_sumy_brak_min_5_transakcji(self):
+        self.konto_osob.historia = [100, 100, -1]
+        self.konto_osob.kredyt(self.kwota_kredytu)
+        self.assertEqual(self.konto_osob.saldo, 1000, "Kredyt nie powinien zostac udzielony")
 
     def test_kredyt_nie_udzielany_nie_bylo_nawet_3_transakcji(self):
-        konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        kwota_kredytu = 500
-        konto_osob.historia = [100, -1]
-        konto_osob.saldo = 1000
-        konto_osob.kredyt(kwota_kredytu)
-        self.assertEqual(konto_osob.saldo, 1000, "Kredyt nie powinien zostac udzielony")
+        self.konto_osob.historia = [100, -1]
+        self.konto_osob.kredyt(self.kwota_kredytu)
+        self.assertEqual(self.konto_osob.saldo, 1000, "Kredyt nie powinien zostac udzielony")
