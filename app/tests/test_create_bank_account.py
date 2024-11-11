@@ -1,6 +1,6 @@
 import unittest
 
-from ..Konto import KontoOsobiste, KontoFirmowe
+from ..Konto import KontoOsobiste
 
 class TestCreateBankAccount(unittest.TestCase):
 
