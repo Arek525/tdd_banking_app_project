@@ -1,6 +1,7 @@
 import unittest
 
-from ..Konto import KontoOsobiste, KontoFirmowe
+from ..Konto_osobiste import KontoOsobiste
+from ..Konto_firmowe import KontoFirmowe
 
 class TestTransfers(unittest.TestCase):
 
