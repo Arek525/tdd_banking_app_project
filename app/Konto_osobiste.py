@@ -12,7 +12,7 @@ class KontoOsobiste(Konto):
             self.pesel = "Niepoprawny pesel!"
         else:
             self.pesel = pesel
-            ##################################
+        ##################################
 
         # KOD_RABATOWY(wykluczamy seniorów <= 1960r.)
         if kod_rabatowy is None:
@@ -26,7 +26,7 @@ class KontoOsobiste(Konto):
                 self.saldo = 50
             else:
                 self.saldo = 0
-                ##################################
+        ##################################
 
     # UDZIELANIE_KREDYTU
     def jesli_min_3_trans_to_czy_3_ost_sa_wyplyw(self):
@@ -45,4 +45,4 @@ class KontoOsobiste(Konto):
         if self.jesli_min_3_trans_to_czy_3_ost_sa_wyplyw() or self.jesli_min_5_trans_to_czy_suma_5_ostat_wieksza_niz_kredyt(
                 kwota):
             self.saldo += kwota
-            ##################################
+    ##################################
