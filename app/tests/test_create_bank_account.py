@@ -1,38 +1,35 @@
 import unittest
 
+from parameterized import parameterized
+
 from ..Konto import KontoOsobiste
 
 class TestCreateBankAccount(unittest.TestCase):
 
-    #IMIE I NAZWISKO WIELKIE LITERY
-    def test_imie_i_nazwisko_duze(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "81060884337")
-        self.assertEqual(konto.imie + konto.nazwisko, "DariuszJanuszewski", "Nazwisko musi zaczynać się wielką literą!")
+    @parameterized.expand([
+        ("test_imie_i_nazwisko_duze", "Dariusz", "Januszewski", "DariuszJanuszewski"),
+        ("test_imie_male", "dariusz", "Januszewski", "DariuszJanuszewski"),
+        ("test_nazwisko_male", "Dariusz", "januszewski", "DariuszJanuszewski"),
+        ("test_imie_i_nazwisko_male", "dariusz", "januszewski", "DariuszJanuszewski")
+    ])
 
-    def test_imie_male(self):
-        konto = KontoOsobiste("dariusz", "Januszewski", "81060884337")
-        self.assertEqual(konto.imie, "Dariusz", "Imie musi zaczynać się wielką literą!")
+    def test_imie_i_nazwisko_z_wielkich_liter(self, nazwa, imie, nazwisko, oczekiwane):
+        self.konto = KontoOsobiste(imie, nazwisko, "81060884337")
+        self.assertEqual(self.konto.imie + self.konto.nazwisko, oczekiwane)
 
-    def test_nazwisko_male(self):
-        konto = KontoOsobiste("Dariusz", "januszewski", "81060884337")
-        self.assertEqual(konto.nazwisko, "Januszewski", "Nazwisko musi zaczynać się wielką literą!")
-
-    def test_imie_i_nazwisko_male(self):
-        konto = KontoOsobiste("dariusz", "januszewski", "81060884337")
-        self.assertEqual(konto.imie + konto.nazwisko, "DariuszJanuszewski", "Imie i nazwisko musi zaczynać się wielką literą!")
-    ###############################################################
 
     ##PESEL
     def test_prawidlowy_pesel(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "81060884337")
-        self.assertEqual(len(konto.pesel), 11, "Niepoprawny pesel")
+        self.konto = KontoOsobiste("Dariusz", "Januszewski", "81060884337")
+        self.assertEqual(len(self.konto.pesel), 11, "Niepoprawny pesel")
 
     def test_nieprawidlowy_pesel(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "123")
-        self.assertEqual(konto.pesel, "Niepoprawny pesel!")
+        self.konto = KontoOsobiste("Dariusz", "Januszewski", "123")
+        self.assertEqual(self.konto.pesel, "Niepoprawny pesel!")
     ###############################################################
 
-    #KOD_RABATOWY(z ograniczeniem dla seniorów (<=1960r.))
+
+    # KOD_RABATOWY(z ograniczeniem dla seniorów (<=1960r.))
     def test_konto_bez_kodu(self):
         konto = KontoOsobiste("Dariusz", "Januszewski", "81060884337")
         self.assertEqual(konto.saldo, 0, "Powinno być 0zł!")
