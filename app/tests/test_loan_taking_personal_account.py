@@ -4,7 +4,7 @@ from parameterized import parameterized
 
 from ..Konto_osobiste import KontoOsobiste
 
-class LoanTaking(unittest.TestCase):
+class LoanTakingPersonalAccount(unittest.TestCase):
 
     def setUp(self):
         self.konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
@@ -20,7 +20,7 @@ class LoanTaking(unittest.TestCase):
         ("test_kredyt_nie_udzielany_nie_bylo_nawet_3_transakcji", [100, -1], 1000)
     ])
 
-    def test_kredyt(self, nazwa, historia, oczekiwane):
+    def test_kredyt_osobowe(self, nazwa, historia, oczekiwane):
         self.konto_osob.historia = historia
-        self.konto_osob.kredyt(self.kwota_kredytu)
+        self.konto_osob.kredyt_osobiste(self.kwota_kredytu)
         self.assertEqual(self.konto_osob.saldo, oczekiwane)
