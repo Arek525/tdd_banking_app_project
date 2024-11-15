@@ -13,5 +13,5 @@ class TestBusinessAccount(unittest.TestCase):
     ])
 
     def test_nip_za_krotki(self, nazwa, nip, oczekiwane):
-        konto_firmowe = KontoFirmowe("Firma", "123456789")
-        self.assertEqual(konto_firmowe.nip, "Niepoprawny NIP")
+        konto_firmowe = KontoFirmowe("Firma", nip)
+        self.assertEqual(konto_firmowe.nip, oczekiwane)
