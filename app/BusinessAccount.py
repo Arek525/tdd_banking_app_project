@@ -1,4 +1,4 @@
-from .Konto import Konto
+from .Account import Konto
 
 class KontoFirmowe(Konto):
     def __init__(self, nazwa_firmy, nip):

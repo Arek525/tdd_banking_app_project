@@ -2,7 +2,7 @@ import unittest
 
 from parameterized import parameterized
 
-from ..Konto_osobiste import KontoOsobiste
+from ..PersonalAccount import KontoOsobiste
 
 class LoanTakingPersonalAccount(unittest.TestCase):
 

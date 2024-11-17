@@ -2,7 +2,7 @@ import unittest
 
 from parameterized import parameterized
 
-from ..Konto_firmowe import KontoFirmowe
+from ..BusinessAccount import KontoFirmowe
 
 class TestBusinessAccount(unittest.TestCase):
 

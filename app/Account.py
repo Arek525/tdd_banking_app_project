@@ -15,7 +15,7 @@ class Konto:
             self.historia.append(-kwota)
 
     def przelew_wychodzacy_ekspresowy(self, kwota):
-        from .Konto_osobiste import KontoOsobiste #import tutaj, nie na górze, bo będzie błąd cykliczności importów
+        from .PersonalAccount import KontoOsobiste #import tutaj, nie na górze, bo będzie błąd cykliczności importów
         if isinstance(self, KontoOsobiste):
             fee = 1
         else:
