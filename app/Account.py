@@ -2,7 +2,6 @@ class Konto:
     saldo = 0 #klasa KontoOsobiste i tak przypisze do salda wartość zgodną z kodem rabatowym
     historia = []
 
-    #PRZELEWY
     def przelew_przychodzacy(self, kwota):
         self.saldo += kwota
         self.historia.append(kwota)
@@ -27,4 +26,3 @@ class Konto:
             self.saldo = self.saldo - kwota - fee
             self.historia.append(-kwota)
             self.historia.append(-fee)
-    ##################################
