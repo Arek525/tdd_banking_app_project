@@ -2,12 +2,12 @@ import unittest
 
 from parameterized import parameterized
 
-from ..PersonalAccount import KontoOsobiste
+from ..PersonalAccount import PersonalAccount
 
 class LoanTakingPersonalAccount(unittest.TestCase):
 
     def setUp(self):
-        self.konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        self.konto_osob = PersonalAccount("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
         self.konto_osob.saldo = 1000
         self.kwota_kredytu = 1000
 

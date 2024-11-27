@@ -2,7 +2,7 @@ import unittest
 
 from parameterized import parameterized
 
-from ..BusinessAccount import KontoFirmowe
+from ..BusinessAccount import BusinessAccount
 
 class TestBusinessAccount(unittest.TestCase):
 
@@ -13,5 +13,5 @@ class TestBusinessAccount(unittest.TestCase):
     ])
 
     def test_nip_za_krotki(self, nazwa, nip, oczekiwane):
-        konto_firmowe = KontoFirmowe("Firma", nip)
+        konto_firmowe = BusinessAccount("Firma", nip)
         self.assertEqual(konto_firmowe.nip, oczekiwane)

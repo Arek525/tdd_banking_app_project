@@ -1,6 +1,6 @@
 from .Account import Konto
 
-class KontoOsobiste(Konto):
+class PersonalAccount(Konto):
     def __init__(self, imie, nazwisko, pesel, kod_rabatowy=None):
         # IMIE I NAZWISKO
         self.imie = imie.capitalize()

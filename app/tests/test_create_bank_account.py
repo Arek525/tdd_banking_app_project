@@ -2,7 +2,7 @@ import unittest
 
 from parameterized import parameterized
 
-from ..PersonalAccount import KontoOsobiste
+from ..PersonalAccount import PersonalAccount
 
 class TestCreateBankAccount(unittest.TestCase):
 
@@ -14,17 +14,17 @@ class TestCreateBankAccount(unittest.TestCase):
     ])
 
     def test_imie_i_nazwisko_z_wielkich_liter(self, nazwa, imie, nazwisko, oczekiwane):
-        self.konto = KontoOsobiste(imie, nazwisko, "81060884337")
+        self.konto = PersonalAccount(imie, nazwisko, "81060884337")
         self.assertEqual(self.konto.imie + self.konto.nazwisko, oczekiwane)
 
 
     ##PESEL
     def test_prawidlowy_pesel(self):
-        self.konto = KontoOsobiste("Dariusz", "Januszewski", "81060884337")
+        self.konto = PersonalAccount("Dariusz", "Januszewski", "81060884337")
         self.assertEqual(len(self.konto.pesel), 11, "Niepoprawny pesel")
 
     def test_nieprawidlowy_pesel(self):
-        self.konto = KontoOsobiste("Dariusz", "Januszewski", "123")
+        self.konto = PersonalAccount("Dariusz", "Januszewski", "123")
         self.assertEqual(self.konto.pesel, "Niepoprawny pesel!")
     ###############################################################
 
@@ -37,5 +37,5 @@ class TestCreateBankAccount(unittest.TestCase):
     ])
 
     def test_kod(self, nazwa, imie, nazwisko, pesel, kod, oczekiwane_saldo):
-        self.konto = KontoOsobiste(imie, nazwisko, pesel, kod)
+        self.konto = PersonalAccount(imie, nazwisko, pesel, kod)
         self.assertEqual(self.konto.saldo, oczekiwane_saldo)

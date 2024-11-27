@@ -1,4 +1,4 @@
-class AccountRegistry:
+class AccountsRegistry:
     registry = []
 
     @classmethod
@@ -16,3 +16,11 @@ class AccountRegistry:
     @classmethod
     def accounts_count(cls):
         return len(cls.registry)
+
+    @classmethod
+    def delete_account(cls, pesel):
+        account = cls.search_by_pesel(pesel)
+        if account is not None:
+            cls.registry.remove(account)
+            return True
+        return False
