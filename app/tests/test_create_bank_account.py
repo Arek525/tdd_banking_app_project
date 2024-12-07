@@ -2,7 +2,7 @@ import unittest
 
 from parameterized import parameterized
 
-from ..Konto_osobiste import KontoOsobiste
+from ..PersonalAccount import KontoOsobiste
 
 class TestCreateBankAccount(unittest.TestCase):
 
@@ -28,25 +28,14 @@ class TestCreateBankAccount(unittest.TestCase):
         self.assertEqual(self.konto.pesel, "Niepoprawny pesel!")
     ###############################################################
 
+    @parameterized.expand([
+        ("konto_bez_kodu", "Dariusz", "Januszewski", "81060884337", None, 0),
+        ("prawidlowy_kod_przysluguje", "Dariusz", "Januszewski", "61050596332", "PROM_ABC", 50),
+        ("prawidlowy_kod_nie_przysluguje", "Dariusz", "Januszewski", "12050551818", "PROM_ABC", 0),
+        ("nieprawidlowy_kod_przysluguje", "Dariusz", "Januszewski", "69050578716", "PROM_ABCD", 0),
+        ("nieprawidlowy_kod_nie_przysluguje", "Dariusz", "Januszewski", "51050519851", "PROM_ABCD", 0)
+    ])
 
-    # KOD_RABATOWY(z ograniczeniem dla seniorów (<=1960r.))
-    def test_konto_bez_kodu(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "81060884337")
-        self.assertEqual(konto.saldo, 0, "Powinno być 0zł!")
-
-    def test_konto_prawidlowy_kod_przysluguje(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "61050596332", "PROM_ABC")
-        self.assertEqual(konto.saldo, 50, "Powinno być 50zł!")
-
-    def test_konto_prawidlowy_kod_nie_przysluguje(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "12050551818", "PROM_ABC")
-        self.assertEqual(konto.saldo, 0, "Powinno być 0zł!")
-
-    def test_konto_nieprawidlowy_kod_przysluguje(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "69050578716", "PROM_ABCD")
-        self.assertEqual(konto.saldo, 0, "Powinno byc 0zł!")
-
-    def test_konto_nieprawidlowy_kod_nie_przysluguje(self):
-        konto = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        self.assertEqual(konto.saldo, 0, "Powinno byc 0zł!")
-    ###############################################################
+    def test_kod(self, nazwa, imie, nazwisko, pesel, kod, oczekiwane_saldo):
+        self.konto = KontoOsobiste(imie, nazwisko, pesel, kod)
+        self.assertEqual(self.konto.saldo, oczekiwane_saldo)

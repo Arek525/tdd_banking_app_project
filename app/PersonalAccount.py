@@ -1,4 +1,4 @@
-from .Konto import Konto
+from .Account import Konto
 
 class KontoOsobiste(Konto):
     def __init__(self, imie, nazwisko, pesel, kod_rabatowy=None):
@@ -41,7 +41,7 @@ class KontoOsobiste(Konto):
         else:
             return False
 
-    def kredyt(self, kwota):
+    def kredyt_osobiste(self, kwota):
         if self.jesli_min_3_trans_to_czy_3_ost_sa_wyplyw() or self.jesli_min_5_trans_to_czy_suma_5_ostat_wieksza_niz_kredyt(
                 kwota):
             self.saldo += kwota
