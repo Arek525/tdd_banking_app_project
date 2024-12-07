@@ -1,6 +1,6 @@
 from .Account import Konto
 
-class KontoFirmowe(Konto):
+class BusinessAccount(Konto):
     def __init__(self, nazwa_firmy, nip):
         self.nazwa_firmy = nazwa_firmy
         if len(nip) != 10:

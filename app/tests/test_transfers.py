@@ -1,13 +1,13 @@
 import unittest
 
-from ..PersonalAccount import KontoOsobiste
-from ..BusinessAccount import KontoFirmowe
+from ..PersonalAccount import PersonalAccount
+from ..BusinessAccount import BusinessAccount
 
 class TestTransfers(unittest.TestCase):
 
     def setUp(self):
-        self.konto_osob = KontoOsobiste("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        self.konto_firm = KontoFirmowe("firma", "1234567890")
+        self.konto_osob = PersonalAccount("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
+        self.konto_firm = BusinessAccount("firma", "1234567890")
         self.konto_firm.historia = []
         self.konto_osob.historia = []
         self.kwota = 100

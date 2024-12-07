@@ -1,5 +1,5 @@
 class Konto:
-    saldo = 0 #klasa KontoOsobiste i tak przypisze do salda wartość zgodną z kodem rabatowym
+    saldo = 0 #klasa PersonalAccount i tak przypisze do salda wartość zgodną z kodem rabatowym
     historia = []
 
     def przelew_przychodzacy(self, kwota):
@@ -14,8 +14,8 @@ class Konto:
             self.historia.append(-kwota)
 
     def przelew_wychodzacy_ekspresowy(self, kwota):
-        from .PersonalAccount import KontoOsobiste #import tutaj, nie na górze, bo będzie błąd cykliczności importów
-        if isinstance(self, KontoOsobiste):
+        from .PersonalAccount import PersonalAccount #import tutaj, nie na górze, bo będzie błąd cykliczności importów
+        if isinstance(self, PersonalAccount):
             fee = 1
         else:
             fee = 5

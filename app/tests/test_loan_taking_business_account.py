@@ -2,12 +2,12 @@ import unittest
 
 from parameterized import parameterized
 
-from ..BusinessAccount import KontoFirmowe
+from ..BusinessAccount import BusinessAccount
 
 class LoanTakingBusinessAccount(unittest.TestCase):
 
     def setUp(self):
-        self.konto_firm = KontoFirmowe("firma", "1234567890")
+        self.konto_firm = BusinessAccount("firma", "1234567890")
         self.konto_firm.saldo = 1000
 
     @parameterized.expand([
