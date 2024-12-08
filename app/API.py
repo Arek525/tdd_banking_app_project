@@ -1,3 +1,5 @@
+#python3 -m flask --app API.py run
+
 from flask import Flask, request, jsonify
 from .AccountsRegistry import AccountsRegistry
 from .PersonalAccount import PersonalAccount
@@ -6,6 +8,10 @@ app = Flask(__name__)
 @app.route("/api/accounts", methods=['POST'])
 def create_account():
     data = request.get_json()
+    szukane = AccountsRegistry.search_by_pesel(data["pesel"])
+    if szukane is not None:
+        return jsonify({"error": "Pesel is already in database."}), 409
+
     print(f"Create account request: {data}")
     konto = PersonalAccount(data["imie"], data["nazwisko"], data["pesel"])
     AccountsRegistry.add_account(konto)

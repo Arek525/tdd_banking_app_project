@@ -14,6 +14,9 @@ class TestDeletingAccount(unittest.TestCase):
 
     BASE_URL = "http://127.0.0.1:5000"
 
+    def setUp(self):
+        requests.post(f"{self.BASE_URL}/api/accounts", json=self.sample_account)
+
     def test_delete_existent_account(self):
         response = requests.delete(f"{self.BASE_URL}/api/accounts/{self.sample_account['pesel']}")
         self.assertEqual(response.status_code, 200)
