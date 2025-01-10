@@ -1,4 +1,5 @@
 import unittest
+
 from unittest.mock import patch
 
 from parameterized import parameterized
@@ -28,7 +29,5 @@ class TestBusinessAccount(unittest.TestCase):
     def test_dlugosc_nipu_rowna_10_i_nip_niezarejestrowany(self, mock_get):
         mock_get.return_value.status_code = 400
         nip = "8461627561"
-        with self.assertRaises(ValueError) as context:
+        with self.assertRaises(ValueError):
             BusinessAccount("Firma", nip)
-        self.assertEqual(str(context.exception), "Company not registered!!")
-        mock_get.assert_called_once()

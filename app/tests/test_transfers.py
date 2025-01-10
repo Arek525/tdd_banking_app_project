@@ -7,7 +7,7 @@ class TestTransfers(unittest.TestCase):
 
     def setUp(self):
         self.konto_osob = PersonalAccount("Dariusz", "Januszewski", "51050519851", "PROM_ABCD")
-        self.konto_firm = BusinessAccount("firma", "1234567890")
+        self.konto_firm = BusinessAccount("firma", "12345678900")
         self.konto_firm.historia = []
         self.konto_osob.historia = []
         self.kwota = 100

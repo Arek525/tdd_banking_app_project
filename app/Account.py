@@ -1,6 +1,11 @@
+from .SMTPClient import SMTPClient
+from datetime import date
+
 class Konto:
-    saldo = 0 #klasa PersonalAccount i tak przypisze do salda wartość zgodną z kodem rabatowym
-    historia = []
+
+    def __init__(self):
+        self.saldo = 0
+        self.historia = []
 
     def przelew_przychodzacy(self, kwota):
         self.saldo += kwota
@@ -26,3 +31,14 @@ class Konto:
             self.saldo = self.saldo - kwota - fee
             self.historia.append(-kwota)
             self.historia.append(-fee)
+
+    def send_history_to_email(self, email_address, smtp: SMTPClient):
+        from .PersonalAccount import PersonalAccount
+        today = str(date.today())
+        temat = f"Wyciąg z dnia: {today}"
+
+        if isinstance(self, PersonalAccount):
+            email_content = f"Twoja historia konta to: {self.historia}"
+        else:
+            email_content = f"Historia konta Twojej firmy to: {self.historia}"
+        return smtp.send(temat, email_content, email_address)
