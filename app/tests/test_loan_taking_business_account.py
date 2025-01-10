@@ -7,7 +7,7 @@ from ..BusinessAccount import BusinessAccount
 class LoanTakingBusinessAccount(unittest.TestCase):
 
     def setUp(self):
-        self.konto_firm = BusinessAccount("firma", "1234567890")
+        self.konto_firm = BusinessAccount("firma", "12345678900")
         self.konto_firm.saldo = 1000
 
     @parameterized.expand([

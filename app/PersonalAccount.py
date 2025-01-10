@@ -2,6 +2,7 @@ from .Account import Konto
 
 class PersonalAccount(Konto):
     def __init__(self, imie, nazwisko, pesel, kod_rabatowy=None):
+        super().__init__()
         # IMIE I NAZWISKO
         self.imie = imie.capitalize()
         self.nazwisko = nazwisko.capitalize()
