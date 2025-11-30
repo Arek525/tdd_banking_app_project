@@ -1,84 +1,74 @@
-Arkadiusz Lorek, grupa 2
+Bank App (TDD) 🚀
+=================
+Student project built with TDD. Core personal and business accounts, REST API in Flask, plus unit and integration tests with 100% coverage.
 
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/6O8lguVw)
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=16420426&assignment_repo_type=AssignmentRepo)
-# bank-app
+---
 
-| Termin oddania | Punkty |
-| ------- | ------ |
-| 26.10.2022 23:00 | 10 |
+Key practices ✅
+- **TDD:** every feature starts from a test (`unittest`, `parameterized`).
+- **Mocking:** requests (tax ID check) and SMTP (history sending) are stubbed in tests.
+- **CI:** GitHub Actions runs flake8, tests, and coverage at 100%.
+- **Acceptance docs:** Gherkin scenarios in `app/features`.
 
-Przekroczenie terminu o n zajęć wiąże się z karą:
+---
 
-- punkty uzyskania za realizację zadania są dzielone przez 2^n.
+Tech stack 🛠
+- **Python 3.10, Flask**
+- **Testing:** unittest, parameterized, unittest.mock, coverage
+- **HTTP/config:** requests (external HTTP), environment variables
 
-Zadanie:
-Jesteś osobą odpowiedzialną za stworzenie corowej funkcjonalności aplikacji bankowej.
-Pierwszym zadaniem jest stworzenie funkcjonalności zakładania konta bankowego. W celu zoptymalizowania procesu developmentu wybierasz metodologie TDD.
+---
 
-Zaimplementuj poniże funkcjonalności używając TDD. 
+Domain features 💼
+- **Personal accounts (`app/PersonalAccount.py`):** normalize names, validate PESEL (11 chars), optional promo code `PROM_***` (+50 PLN only if born after 1960), transaction history and opening balance.
+- **Business accounts (`app/BusinessAccount.py`):** validate NIP (10 chars) via tax API (`BANK_APP_MF_URL`, default wl-test.mf.gov.pl); unregistered companies are rejected. Business loan requires balance > 2x amount and a history entry >= 1775 PLN.
+- **Account operations (`app/Account.py`):** incoming/outgoing transfers, express transfers (fee 1 PLN personal, 5 PLN business), record history, send history via injected SMTPClient.
+- **Personal loan (`PersonalAccount.kredyt_osobiste`):** grants funds when last 3 ops are deposits or when sum of last 5 exceeds requested amount.
+- **Accounts registry (`app/AccountsRegistry.py`):** in-memory CRUD by PESEL, count accounts.
+- **REST API (`app/API.py`):** endpoints to create/read/update/delete accounts, count accounts, and handle transfers (`incoming`, `outgoing`, `express`) using `AccountsRegistry`.
+- **BDD (`app/features/account_registry.feature`):** CRUD scenarios as clear specification.
 
-Feature 1:
-System powinien umożliwiać stworzenie osobistego konta bankowego.
-Konto powinno posiadać następujące parametry:
-- imię i nazwisko właściciela (podawane w trakcie tworzenia konta)
-- saldo (początkowe saldo dla wszystkich kont wynosi 0)
+---
 
-*Podpowiedź*:
-Proszę sklonować swoje repozytorium:
+Tests and coverage 🧪
+- **Unit tests:** `app/tests/` (personal/business accounts, loans, transfers, registry, history sending).
+- **API tests:** `app/api_test/` (CRUD and transfers over HTTP on local Flask).
+- **How to run tests:** `python -m unittest` or `python -m unittest discover app/tests`; for API tests start Flask first, then `python -m unittest discover app/api_test`.
+- **Coverage:** `python -m coverage run -m unittest` and `python -m coverage report --fail-under=100`. HTML report in `htmlcov/`.
+
+---
+
+Local run 💻
 ```
-git clone nazwa_repo
+python -m venv .venv
+source .venv/bin/activate
+pip install flask requests parameterized coverage
+export FLASK_APP=app/API.py
+flask run --port 5000
 ```
-Proszę stworzyć swojego feature brancha
+- Env var `BANK_APP_MF_URL` lets you override the tax API endpoint for NIP validation.
+- Example account creation:
 ```
-git checkout -b feature_1
+curl -X POST http://127.0.0.1:5000/api/accounts \
+  -H "Content-Type: application/json" \
+  -d '{"imie":"Jan","nazwisko":"Kowalski","pesel":"81060884337"}'
 ```
-Aby wykonać testy:
-```
-python3 -m unittest
-```
-Testy będą "czerwone" z errorem:
-*__init__() takes 1 positional argument but 3 were given'*
 
-Proszę dopisać kod w pliku Konto.py tak aby testy przechodziły.
-**Proszę zrobić push swojej zmiany oraz stworzyć PR do brancha main oraz przypisać mnie (konrad-sol) do review.**
+---
 
-Proszę zastanowić się co można poprawić w naszym teście.
-Proszę zastanowić się nad testem do kolejnego feature.
-Gdy PR będzie zmergowany proszę stworzyć nowego brancha:
-```
-git checkout -b lab2
-```
-Po zakończeniu wszystkich features proszę ponownie wystawić PR.
+Structure (short) 🗂
+- `app/Account.py` – base account, history, transfers, export history via email.
+- `app/PersonalAccount.py` / `app/BusinessAccount.py` – personal and business logic.
+- `app/AccountsRegistry.py` – in-memory registry for the API.
+- `app/API.py` – REST API in Flask.
+- `app/tests/` – unit tests (TDD).
+- `app/api_test/` – REST integration tests.
+- `app/features/` – BDD scenarios.
 
-Feature 2:
-Okazało się że imię i nazwisko nie są unikatowymi wartościami pozwalającymi zidentyfikować właściciela konta.
-Musimy dodać zmienną wejściową niezbędną do tworzenia konta - numer PESEL. Konto powinno przechowywać podany PESEL.
+---
 
-Feature 3:
-Problem: Nasi użytkownicy podają zbyt krótkie lub zbyt długie numery PESEL. 
-Musimy dodać funkcjonalność która sprawdzi czy podany PESEL ma dokładnie 11 znaków. Jeżeli nie ma, w zmiennej *pesel* powinniśmy przechowywać informację "Niepoprawny pesel!"
-
-Feature 4:
-By zwiększyć sprzedaż zakładanych kont zespół sprzedaży rozpoczął akcje promocyjną.
-Jeżeli przy zakładaniu konta użytkownik poda kod rabatowy w postaci PROM_XYZ (gdzie XYZ to dowolne znaki) do nowo utworzonego konta dodajemy 50zł. Kod rabatowy nie jest obowiązkowy do założenia konta.
-
-*Podpowiedź*:
-Jeżeli zmienna nie jest obowiązkowa – w definicji konstruktora możemy ustawić default na None.
-
-Proszę skupić się możliwych scenariuszach, napisać testy i na końcu dokonać zmian w programie.
-
-Feature 5:
-W rezultacie akcji promocyjnej konto było bardzo popularne wśród seniorów. Bank jest teraz na skraju bankructwa. Musimy ograniczyć promocję – od teraz tylko osoby urodzone po roku 1960 roku życia otrzymają 50zł przy zakładaniu konta z uzyciem kodu.
-
-Podpowiedź:
-Rok urodzenia ukryty jest w numerze PESEL.
-
-Znów, proszę najpierw skupić się na testach.
-
-Podpowiedź 2: Może warto dodatkową logikę przenieść do oddzielnej metody?
-
-Po zakończeniu proszę wystawić PR i przypisać mnie do review.
-By uzyskać pełną ilość punktów (10) PR powinien być wsyatwiony do 26.10.2022 do godziny 23:00.
-
- 
+What you can learn here
+- TDD discipline and setting acceptance criteria before implementation.
+- Validating financial data (PESEL, NIP, promo codes) and handling edge cases.
+- Keeping 100% coverage and working with coverage/CI.
+- Mocking external services and dependency injection (SMTP, tax API).
